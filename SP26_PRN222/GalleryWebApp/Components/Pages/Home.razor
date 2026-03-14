@@ -1,0 +1,32 @@
+@page "/"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@using GalleryDataAccess.Interfaces
+@inject ISessionService SessionService
+
+<PageTitle>FPT Library</PageTitle>
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        var sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId");
+
+        if (!string.IsNullOrEmpty(sessionId))
+        {
+            var session = SessionService.GetSession(sessionId);
+            if (session != null)
+            {
+                if (session.Role == "Admin")
+                    Navigation.NavigateTo("/admin");
+                else
+                    Navigation.NavigateTo("/student");
+                return;
+            }
+        }
+
+        Navigation.NavigateTo("/login");
+    }
+}

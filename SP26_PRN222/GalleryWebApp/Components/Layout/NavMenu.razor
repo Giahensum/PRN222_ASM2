@@ -1,0 +1,61 @@
+@rendermode InteractiveServer
+@using GalleryDataAccess.Interfaces
+@inject ISessionService SessionService
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="">📚 FPT Library</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="flex-column">
+        @if (currentRole == "Student")
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="student" Match="NavLinkMatch.All">
+                    🔍 Tìm & Mượn sách
+                </NavLink>
+            </div>
+        }
+        else if (currentRole == "Admin")
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="admin" Match="NavLinkMatch.All">
+                    ⚙️ Quản trị
+                </NavLink>
+            </div>
+        }
+        else
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="login">
+                    🔑 Đăng nhập
+                </NavLink>
+            </div>
+        }
+    </nav>
+</div>
+
+@code {
+    private string currentRole = "";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        var sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId");
+        if (!string.IsNullOrEmpty(sessionId))
+        {
+            var session = SessionService.GetSession(sessionId);
+            if (session != null)
+            {
+                currentRole = session.Role;
+                StateHasChanged();
+            }
+        }
+    }
+}

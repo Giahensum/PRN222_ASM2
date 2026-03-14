@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GalleryBusiness/GalleryBusiness.csproj" />
+  <Project Path="GalleryDataAccess/GalleryDataAccess.csproj" />
+  <Project Path="GalleryRepositories/GalleryRepositories.csproj" />
+  <Project Path="GalleryWebApp/GalleryWebApp.csproj" />
+</Solution>

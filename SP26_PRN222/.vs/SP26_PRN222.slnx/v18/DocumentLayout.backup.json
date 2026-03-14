@@ -1,0 +1,435 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerywebapp\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|solutionrelative:gallerywebapp\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerywebapp\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|solutionrelative:gallerywebapp\\components\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerywebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|solutionrelative:gallerywebapp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\services\\borrowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\services\\borrowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\interfaces\\iborrowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\interfaces\\iborrowservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\services\\bookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\services\\bookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\interfaces\\ibookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\interfaces\\ibookservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\services\\userservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerydataaccess\\interfaces\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DB4A7650-C07A-0917-1C93-36F3F79D8122}|GalleryDataAccess\\GalleryDataAccess.csproj|solutionrelative:gallerydataaccess\\interfaces\\iuserservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\repositories\\sessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\repositories\\sessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\interfaces\\isessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\interfaces\\isessionrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\repositories\\borrowrecordrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\repositories\\borrowrecordrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\interfaces\\iborrowrecordrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\interfaces\\iborrowrecordrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\repositories\\bookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\repositories\\bookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\interfaces\\ibookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\interfaces\\ibookrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\galleryrepositories\\interfaces\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{EC1D5A38-B05A-4B36-E25E-C8168D3B01C2}|GalleryRepositories\\GalleryRepositories.csproj|solutionrelative:galleryrepositories\\interfaces\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\migrations\\20260313142156_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\migrations\\20260313142156_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerywebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3609BB78-9AE6-02A0-47C1-03D7CC881D70}|GalleryWebApp\\GalleryWebApp.csproj|solutionrelative:gallerywebapp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\models\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\models\\session.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\models\\borrowrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\models\\borrowrecord.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\models\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\models\\book.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|d:\\k\u00EC7\\prn222\\sp26_prn222\\gallerybusiness\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F0287726-3C98-0E45-4DC3-C474511CBE63}|GalleryBusiness\\GalleryBusiness.csproj|solutionrelative:gallerybusiness\\models\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 11,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "GalleryWebApp\\Components\\Layout\\NavMenu.razor",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "GalleryWebApp\\Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-14T04:39:43.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IBorrowService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IBorrowService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Interfaces\\IBorrowService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IBorrowService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Interfaces\\IBorrowService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:48:17.417Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BookService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\BookService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Services\\BookService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\BookService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Services\\BookService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAqwDMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:46:05.454Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IBookService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IBookService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Interfaces\\IBookService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IBookService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Interfaces\\IBookService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:45:50.79Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "UserService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\UserService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Services\\UserService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\UserService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Services\\UserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:42:12.448Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IUserService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IUserService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Interfaces\\IUserService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Interfaces\\IUserService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Interfaces\\IUserService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:41:59.064Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Data\\AppDbContext.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "GalleryBusiness\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAwwC0AAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:04:18.894Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "BorrowService.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\BorrowService.cs",
+              "RelativeDocumentMoniker": "GalleryDataAccess\\Services\\BorrowService.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryDataAccess\\Services\\BorrowService.cs",
+              "RelativeToolTip": "GalleryDataAccess\\Services\\BorrowService.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAQwD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T03:48:33.56Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Login.razor",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Components\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "GalleryWebApp\\Components\\Pages\\Login.razor",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Components\\Pages\\Login.razor",
+              "RelativeToolTip": "GalleryWebApp\\Components\\Pages\\Login.razor",
+              "ViewState": "AgIAAB8AAAAAAAAAAAAswHUAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-03-14T04:39:07.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Program.cs",
+              "RelativeDocumentMoniker": "GalleryWebApp\\Program.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\Program.cs",
+              "RelativeToolTip": "GalleryWebApp\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAQwBcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:15:10.887Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "SessionRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\SessionRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Repositories\\SessionRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\SessionRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Repositories\\SessionRepository.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAQwCgAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:45:12.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ISessionRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\ISessionRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Interfaces\\ISessionRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\ISessionRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Interfaces\\ISessionRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:44:49.352Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "BorrowRecordRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\BorrowRecordRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Repositories\\BorrowRecordRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\BorrowRecordRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Repositories\\BorrowRecordRepository.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwDMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:44:13.04Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IBorrowRecordRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IBorrowRecordRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Interfaces\\IBorrowRecordRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IBorrowRecordRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Interfaces\\IBorrowRecordRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:43:54.765Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "BookRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\BookRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Repositories\\BookRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\BookRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Repositories\\BookRepository.cs",
+              "ViewState": "AgIAACEAAAAAAAAAAAAzwDwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:41:30.22Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "IBookRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IBookRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Interfaces\\IBookRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IBookRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Interfaces\\IBookRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:41:15.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Repositories\\UserRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Repositories\\UserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:40:48.096Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IUserRepository.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IUserRepository.cs",
+              "RelativeDocumentMoniker": "GalleryRepositories\\Interfaces\\IUserRepository.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryRepositories\\Interfaces\\IUserRepository.cs",
+              "RelativeToolTip": "GalleryRepositories\\Interfaces\\IUserRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-14T02:40:26.831Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "20260313142156_InitialCreate.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Migrations\\20260313142156_InitialCreate.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Migrations\\20260313142156_InitialCreate.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Migrations\\20260313142156_InitialCreate.cs",
+              "RelativeToolTip": "GalleryBusiness\\Migrations\\20260313142156_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:21:56.818Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\appsettings.json",
+              "RelativeDocumentMoniker": "GalleryWebApp\\appsettings.json",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryWebApp\\appsettings.json",
+              "RelativeToolTip": "GalleryWebApp\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-03-13T14:06:07.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "Session.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\Session.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Models\\Session.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\Session.cs",
+              "RelativeToolTip": "GalleryBusiness\\Models\\Session.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:03:26.369Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BorrowRecord.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\BorrowRecord.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Models\\BorrowRecord.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\BorrowRecord.cs",
+              "RelativeToolTip": "GalleryBusiness\\Models\\BorrowRecord.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAQwBsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:03:12.855Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Book.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\Book.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Models\\Book.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\Book.cs",
+              "RelativeToolTip": "GalleryBusiness\\Models\\Book.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAQwB8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:02:57.74Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "User.cs",
+              "DocumentMoniker": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\User.cs",
+              "RelativeDocumentMoniker": "GalleryBusiness\\Models\\User.cs",
+              "ToolTip": "D:\\K\u00EC7\\PRN222\\SP26_PRN222\\GalleryBusiness\\Models\\User.cs",
+              "RelativeToolTip": "GalleryBusiness\\Models\\User.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T14:02:33.24Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 64,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{fbcae063-e2c0-4ab1-a516-996ea3dafb72}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

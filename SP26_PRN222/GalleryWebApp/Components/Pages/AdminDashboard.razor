@@ -1,0 +1,355 @@
+@page "/admin"
+@rendermode InteractiveServer
+@using GalleryBusiness.Models
+@using GalleryDataAccess.Interfaces
+@inject IBookService BookService
+@inject IBorrowService BorrowService
+@inject ISessionService SessionService
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<PageTitle>Admin Dashboard - Library</PageTitle>
+
+@if (!isLoaded)
+{
+    <p>Đang tải...</p>
+}
+else
+{
+    <div class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3>⚙️ Quản trị Thư viện FPT</h3>
+            <small class="text-muted">Xin chào, <strong>@currentSession?.User?.FullName</strong> | Admin</small>
+        </div>
+        <button class="btn btn-outline-danger" @onclick="Logout">🚪 Đăng xuất</button>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <button class="nav-link @(activeTab == "books" ? "active" : "")" @onclick='() => SetTab("books")'>
+                📚 Danh sách sách
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link @(activeTab == "add" ? "active" : "")" @onclick='() => SetTab("add")'>
+                ➕ Thêm sách
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link @(activeTab == "borrows" ? "active" : "")" @onclick='() => SetTab("borrows")'>
+                📋 Trạng thái mượn sách
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab: Book List -->
+    @if (activeTab == "books")
+    {
+        @if (!string.IsNullOrEmpty(actionMessage))
+        {
+            <div class="alert @(actionSuccess ? "alert-success" : "alert-danger")">@actionMessage</div>
+        }
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên sách</th>
+                        <th>Tác giả</th>
+                        <th>Thể loại</th>
+                        <th>ISBN</th>
+                        <th>Số lượng</th>
+                        <th>Ngày thêm</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in books)
+                    {
+                        @if (editingBookId == book.ID)
+                        {
+                            // Inline edit row
+                            <tr class="table-warning">
+                                <td>@book.ID</td>
+                                <td><input class="form-control form-control-sm" @bind="editTitle" /></td>
+                                <td><input class="form-control form-control-sm" @bind="editAuthor" /></td>
+                                <td><input class="form-control form-control-sm" @bind="editCategory" /></td>
+                                <td><input class="form-control form-control-sm" @bind="editISBN" /></td>
+                                <td><input type="number" class="form-control form-control-sm" @bind="editQuantity" min="0" /></td>
+                                <td>@book.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <button class="btn btn-sm btn-success me-1" @onclick="() => SaveEdit(book.ID)">💾</button>
+                                    <button class="btn btn-sm btn-secondary" @onclick="CancelEdit">✖</button>
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            <tr>
+                                <td>@book.ID</td>
+                                <td><strong>@book.Title</strong></td>
+                                <td>@book.Author</td>
+                                <td><span class="badge bg-secondary">@book.Category</span></td>
+                                <td><small>@book.ISBN</small></td>
+                                <td>
+                                    @if (book.Quantity > 0)
+                                    {
+                                        <span class="badge bg-success">@book.Quantity</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">0</span>
+                                    }
+                                </td>
+                                <td>@book.CreatedAt.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1" @onclick="() => StartEdit(book)">✏️</button>
+                                    <button class="btn btn-sm btn-outline-danger" @onclick="() => DeleteBook(book.ID)">🗑️</button>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <!-- Tab: Add Book -->
+    @if (activeTab == "add")
+    {
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h5 class="mb-3">Thêm sách mới</h5>
+
+                    @if (!string.IsNullOrEmpty(addMessage))
+                    {
+                        <div class="alert @(addSuccess ? "alert-success" : "alert-danger")">@addMessage</div>
+                    }
+
+                    <div class="mb-3">
+                        <label class="form-label">Tên sách <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" @bind="newBook.Title" placeholder="Nhập tên sách..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tác giả <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" @bind="newBook.Author" placeholder="Nhập tác giả..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Thể loại</label>
+                        <input type="text" class="form-control" @bind="newBook.Category" placeholder="Ví dụ: Khoa học, Văn học..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ISBN <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" @bind="newBook.ISBN" placeholder="Mã ISBN duy nhất..." />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Số lượng <span class="text-danger">*</span></label>
+                        <input type="number" class="form-control" @bind="newBook.Quantity" min="0" />
+                    </div>
+                    <button class="btn btn-dark w-100" @onclick="AddBook">➕ Thêm sách</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Tab: Borrow Status -->
+    @if (activeTab == "borrows")
+    {
+        <h5 class="mb-3">Danh sách tất cả bản ghi mượn sách</h5>
+        @if (allBorrowRecords.Count == 0)
+        {
+            <div class="alert alert-info">Chưa có bản ghi mượn sách nào.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Sinh viên</th>
+                            <th>Tên sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hạn trả</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in allBorrowRecords)
+                        {
+                            <tr>
+                                <td>@record.ID</td>
+                                <td>@record.User?.FullName</td>
+                                <td><strong>@record.Book?.Title</strong></td>
+                                <td>@record.BorrowDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (record.DueDate < DateTime.Now && !record.Returned)
+                                    {
+                                        <span class="text-danger fw-bold">@record.DueDate.ToString("dd/MM/yyyy") ⚠️</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@record.DueDate.ToString("dd/MM/yyyy")</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (record.Returned)
+                                    {
+                                        <span class="badge bg-success">✅ Đã trả</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">📌 Chưa trả</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
+
+@code {
+    private string activeTab = "books";
+    private bool isLoaded = false;
+    private GalleryBusiness.Models.Session? currentSession;
+    private List<Book> books = new();
+    private List<BorrowRecord> allBorrowRecords = new();
+
+    // Add book form
+    private Book newBook = new();
+    private string addMessage = "";
+    private bool addSuccess = false;
+
+    // Edit book state
+    private int editingBookId = -1;
+    private string editTitle = "", editAuthor = "", editCategory = "", editISBN = "";
+    private int editQuantity = 0;
+
+    // Action message for book list tab
+    private string actionMessage = "";
+    private bool actionSuccess = false;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        var sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId");
+
+        if (string.IsNullOrEmpty(sessionId))
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        currentSession = SessionService.GetSession(sessionId);
+
+        if (currentSession == null || currentSession.Role != "Admin")
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        books = BookService.GetAllBooks();
+        isLoaded = true;
+        StateHasChanged();
+    }
+
+    private void SetTab(string tab)
+    {
+        activeTab = tab;
+        actionMessage = "";
+        addMessage = "";
+        editingBookId = -1;
+
+        if (tab == "books")
+            books = BookService.GetAllBooks();
+        else if (tab == "borrows")
+            allBorrowRecords = BorrowService.GetAllBorrowRecords();
+    }
+
+    private void AddBook()
+    {
+        addMessage = "";
+        var success = BookService.AddBook(newBook, out string error);
+        if (success)
+        {
+            addMessage = "✅ Thêm sách thành công!";
+            addSuccess = true;
+            newBook = new Book(); // Reset form
+        }
+        else
+        {
+            addMessage = $"❌ {error}";
+            addSuccess = false;
+        }
+    }
+
+    private void StartEdit(Book book)
+    {
+        editingBookId = book.ID;
+        editTitle = book.Title;
+        editAuthor = book.Author;
+        editCategory = book.Category;
+        editISBN = book.ISBN;
+        editQuantity = book.Quantity;
+    }
+
+    private void SaveEdit(int bookId)
+    {
+        var book = BookService.GetBookById(bookId);
+        if (book == null) return;
+
+        // Validation
+        if (string.IsNullOrWhiteSpace(editTitle) || string.IsNullOrWhiteSpace(editAuthor))
+        {
+            actionMessage = "❌ Tên sách và tác giả không được để trống.";
+            actionSuccess = false;
+            return;
+        }
+        if (editQuantity < 0)
+        {
+            actionMessage = "❌ Số lượng không được nhỏ hơn 0.";
+            actionSuccess = false;
+            return;
+        }
+
+        book.Title = editTitle;
+        book.Author = editAuthor;
+        book.Category = editCategory;
+        book.ISBN = editISBN;
+        book.Quantity = editQuantity;
+
+        BookService.UpdateBook(book);
+        editingBookId = -1;
+        books = BookService.GetAllBooks();
+        actionMessage = "✅ Cập nhật sách thành công!";
+        actionSuccess = true;
+    }
+
+    private void CancelEdit()
+    {
+        editingBookId = -1;
+    }
+
+    private void DeleteBook(int bookId)
+    {
+        BookService.DeleteBook(bookId);
+        books = BookService.GetAllBooks();
+        actionMessage = "✅ Đã xóa sách.";
+        actionSuccess = true;
+    }
+
+    private async Task Logout()
+    {
+        if (currentSession != null)
+            SessionService.DeleteSession(currentSession.SessionID);
+        await JS.InvokeVoidAsync("localStorage.removeItem", "sessionId");
+        Navigation.NavigateTo("/login");
+    }
+}

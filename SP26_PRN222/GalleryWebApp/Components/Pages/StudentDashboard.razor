@@ -1,0 +1,264 @@
+@page "/student"
+@rendermode InteractiveServer
+@using GalleryBusiness.Models
+@using GalleryDataAccess.Interfaces
+@inject IBookService BookService
+@inject IBorrowService BorrowService
+@inject ISessionService SessionService
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<PageTitle>Student Dashboard - Library</PageTitle>
+
+@if (!isLoaded)
+{
+    <p>Đang tải...</p>
+}
+else
+{
+    <div class="dashboard-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3>📚 Thư viện FPT</h3>
+            <small class="text-muted">Xin chào, <strong>@currentUser?.FullName</strong> | Student</small>
+        </div>
+        <button class="btn btn-outline-danger" @onclick="Logout">🚪 Đăng xuất</button>
+    </div>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3">
+        <li class="nav-item">
+            <button class="nav-link @(activeTab == "search" ? "active" : "")" @onclick='() => activeTab = "search"'>
+                🔍 Tìm kiếm sách
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link @(activeTab == "history" ? "active" : "")" @onclick='() => SetHistoryTab()'>
+                📋 Lịch sử mượn
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab: Search & Borrow -->
+    @if (activeTab == "search")
+    {
+        <div class="search-section mb-3">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Tìm theo tên sách, tác giả, thể loại..."
+                       @bind="searchKeyword" @bind:event="oninput" @onkeyup="SearchBooks" />
+                <button class="btn btn-dark" @onclick="SearchBooks">Tìm kiếm</button>
+                <button class="btn btn-outline-secondary" @onclick="ClearSearch">Xóa</button>
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(searchMessage))
+        {
+            <div class="alert alert-info">@searchMessage</div>
+        }
+        @if (!string.IsNullOrEmpty(borrowMessage))
+        {
+            <div class="alert @(borrowSuccess ? "alert-success" : "alert-danger")">@borrowMessage</div>
+        }
+
+        @if (books.Count == 0 && !string.IsNullOrEmpty(searchKeyword))
+        {
+            <div class="alert alert-warning">Không tìm thấy sách nào phù hợp với từ khóa "@searchKeyword".</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Tên sách</th>
+                            <th>Tác giả</th>
+                            <th>Thể loại</th>
+                            <th>ISBN</th>
+                            <th>Số lượng</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var book in books)
+                        {
+                            <tr>
+                                <td>@book.ID</td>
+                                <td><strong>@book.Title</strong></td>
+                                <td>@book.Author</td>
+                                <td><span class="badge bg-secondary">@book.Category</span></td>
+                                <td><small>@book.ISBN</small></td>
+                                <td>
+                                    @if (book.Quantity > 0)
+                                    {
+                                        <span class="badge bg-success">@book.Quantity còn</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Hết sách</span>
+                                    }
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary"
+                                            @onclick="() => BorrowBook(book.ID)"
+                                            disabled="@(book.Quantity <= 0)">
+                                        📖 Mượn
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+
+    <!-- Tab: History -->
+    @if (activeTab == "history")
+    {
+        <h5 class="mb-3">Lịch sử mượn sách của bạn</h5>
+        @if (borrowHistory.Count == 0)
+        {
+            <div class="alert alert-info">Bạn chưa mượn cuốn sách nào.</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tên sách</th>
+                            <th>Ngày mượn</th>
+                            <th>Hạn trả</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var record in borrowHistory)
+                        {
+                            <tr>
+                                <td><strong>@record.Book?.Title</strong></td>
+                                <td>@record.BorrowDate.ToString("dd/MM/yyyy")</td>
+                                <td>
+                                    @if (record.DueDate < DateTime.Now && !record.Returned)
+                                    {
+                                        <span class="text-danger fw-bold">@record.DueDate.ToString("dd/MM/yyyy") ⚠️ Quá hạn</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@record.DueDate.ToString("dd/MM/yyyy")</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (record.Returned)
+                                    {
+                                        <span class="badge bg-success">✅ Đã trả</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">📌 Chưa trả</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+}
+
+@code {
+    private string activeTab = "search";
+    private string searchKeyword = "";
+    private string searchMessage = "";
+    private string borrowMessage = "";
+    private bool borrowSuccess = false;
+    private bool isLoaded = false;
+    private List<Book> books = new();
+    private List<BorrowRecord> borrowHistory = new();
+    private GalleryBusiness.Models.Session? currentSession;
+    private GalleryBusiness.Models.User? currentUser;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        var sessionId = await JS.InvokeAsync<string?>("localStorage.getItem", "sessionId");
+
+        if (string.IsNullOrEmpty(sessionId))
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        currentSession = SessionService.GetSession(sessionId);
+
+        if (currentSession == null || currentSession.Role != "Student")
+        {
+            Navigation.NavigateTo("/login");
+            return;
+        }
+
+        currentUser = currentSession.User;
+        books = BookService.GetAllBooks();
+        isLoaded = true;
+        StateHasChanged();
+    }
+
+    private void SearchBooks()
+    {
+        searchMessage = "";
+        if (string.IsNullOrWhiteSpace(searchKeyword))
+        {
+            books = BookService.GetAllBooks();
+        }
+        else
+        {
+            books = BookService.SearchBooks(searchKeyword);
+            if (books.Count == 0)
+                searchMessage = $"Không tìm thấy sách nào với từ khóa \"{searchKeyword}\".";
+        }
+    }
+
+    private void ClearSearch()
+    {
+        searchKeyword = "";
+        searchMessage = "";
+        borrowMessage = "";
+        books = BookService.GetAllBooks();
+    }
+
+    private void BorrowBook(int bookId)
+    {
+        borrowMessage = "";
+        if (currentSession == null) return;
+
+        var success = BorrowService.BorrowBook(currentSession.UserID, bookId, out string msg);
+        borrowMessage = msg;
+        borrowSuccess = success;
+
+        if (success)
+        {
+            // Refresh danh sách sách để cập nhật số lượng
+            books = string.IsNullOrWhiteSpace(searchKeyword)
+                ? BookService.GetAllBooks()
+                : BookService.SearchBooks(searchKeyword);
+        }
+    }
+
+    private void SetHistoryTab()
+    {
+        activeTab = "history";
+        if (currentSession != null)
+            borrowHistory = BorrowService.GetUserHistory(currentSession.UserID);
+    }
+
+    private async Task Logout()
+    {
+        if (currentSession != null)
+            SessionService.DeleteSession(currentSession.SessionID);
+
+        await JS.InvokeVoidAsync("localStorage.removeItem", "sessionId");
+        Navigation.NavigateTo("/login");
+    }
+}
